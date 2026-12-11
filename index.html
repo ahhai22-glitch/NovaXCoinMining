@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d1b">
+<title>NovaX Coin Mining</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#080d1b;--panel:#111a2e;--panel2:#17233c;--blue:#48c8ff;--violet:#9572ff;--text:#f4f7ff;--muted:#9aa9c4;--green:#55e6ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#1a3260 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{max-width:520px;margin:auto;padding:22px 16px 100px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.brand{font-weight:900;font-size:21px;letter-spacing:.3px}.brand span{color:var(--blue)}.tag{font-size:11px;color:var(--green);border:1px solid #286b60;padding:5px 9px;border-radius:20px}
+.balance{background:linear-gradient(135deg,#182d52,#251d4b);border:1px solid #344b78;border-radius:24px;padding:22px;text-align:center;box-shadow:0 15px 45px #0005}.coin{width:82px;height:82px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:38px;font-weight:900;color:#fff;background:linear-gradient(145deg,#60dcff,#5964ff 60%,#9b6cff);box-shadow:0 0 35px #5c8dff66;border:4px solid #ffffff30}.small{color:var(--muted);font-size:13px}.amount{font-size:36px;font-weight:900;margin:4px 0}.unit{color:var(--blue);font-size:13px;font-weight:800}
+.card{background:linear-gradient(145deg,var(--panel),#0e1729);border:1px solid #263653;border-radius:19px;padding:17px;margin-top:15px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.title{font-weight:800;font-size:16px}.muted{color:var(--muted);font-size:12px;line-height:1.7}.minebtn,.action{border:0;border-radius:13px;padding:13px 16px;color:#07111e;background:linear-gradient(100deg,var(--blue),#8b82ff);font-weight:900;font-size:14px;width:100%;margin-top:14px}.minebtn:disabled{opacity:.55}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.stat{background:var(--panel2);border-radius:13px;padding:12px}.stat b{display:block;font-size:18px;margin-top:3px}.nav{position:fixed;bottom:0;left:0;right:0;background:#0c1425f2;backdrop-filter:blur(15px);border-top:1px solid #263653;display:flex;justify-content:center;gap:4px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}.nav button{flex:1;max-width:125px;background:transparent;border:0;color:var(--muted);font-size:11px;padding:7px 3px}.nav button.active{color:var(--blue)}.nav strong{display:block;font-size:19px;margin-bottom:3px}.page{display:none}.page.active{display:block}.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #263653}.task:last-child{border:0}.task .desc{flex:1}.pill{font-size:11px;color:var(--green);background:#143b35;padding:5px 8px;border-radius:20px}.input{width:100%;padding:13px;border:1px solid #344563;background:#0a1222;color:white;border-radius:12px;margin-top:10px;direction:ltr;text-align:left}.notice{font-size:11px;color:#91a1bd;text-align:center;margin-top:18px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top"><div class="brand">NOVA<span>X</span> COIN</div><div class="tag">● DEMO VERSION</div></header>
+ <section id="home" class="page active">
+  <div class="balance"><div class="coin">N</div><div class="small">رصيدك الحالي</div><div class="amount" id="balance">0</div><div class="unit">NOVAX</div></div>
+  <div class="card">
+   <div class="row"><div><div class="title">⛏️ التعدين</div><div class="muted">اجمع عملات NOVAX كل 24 ساعة</div></div><span class="pill" id="mineStatus">جاهز</span></div>
+   <div class="stats"><div class="stat"><span class="muted">مكافأة الدورة</span><b>+100 NOVAX</b></div><div class="stat"><span class="muted">الوقت المتبقي</span><b id="timer">00:00:00</b></div></div>
+   <button class="minebtn" id="mineBtn" onclick="startMining()">ابدأ التعدين</button>
+  </div>
+  <div class="stats"><div class="stat"><span class="muted">إجمالي المكتسب</span><b id="earned">0</b></div><div class="stat"><span class="muted">أيام النشاط</span><b id="days">0</b></div></div>
+ </section>
+ <section id="tasks" class="page">
+  <div class="title">🎯 المهام والمكافآت</div><p class="muted">مهام تجريبية لإضافة رصيد داخل هذا الجهاز فقط.</p>
+  <div class="card">
+   <div class="task"><div class="desc"><b>🎁 مكافأة الدخول اليومية</b><div class="muted">احصل على 25 NOVAX مرة كل يوم</div></div><button class="action" style="width:auto;margin:0" id="dailyBtn" onclick="daily()">استلام</button></div>
+   <div class="task"><div class="desc"><b>📢 متابعة أخبار المشروع</b><div class="muted">مهمة تجريبية</div></div><button class="action" style="width:auto;margin:0" onclick="claimTask(this,10)">+10</button></div>
+   <div class="task"><div class="desc"><b>⭐ اكتشف التطبيق</b><div class="muted">مهمة تجريبية</div></div><button class="action" style="width:auto;margin:0" onclick="claimTask(this,10)">+10</button></div>
+  </div>
+ </section>
+ <section id="friends" class="page">
+  <div class="title">👥 دعوة الأصدقاء</div>
+  <div class="card"><div class="coin" style="width:65px;height:65px;font-size:28px">＋</div><h3 style="text-align:center">اربح مع أصدقائك</h3><p class="muted" style="text-align:center">في النسخة التجريبية، زر النسخ ينسخ رابطاً توضيحياً فقط. لا يتم احتساب إحالات حقيقية.</p><input id="refLink" class="input" readonly value="سيظهر رابط البوت بعد ربطه"><button class="action" onclick="copyRef()">نسخ رابط الدعوة</button></div>
+ </section>
+ <section id="wallet" class="page">
+  <div class="title">👛 المحفظة</div><div class="card"><div class="muted">رصيد NOVAX التجريبي</div><div class="amount"><span id="walletBalance">0</span> <span class="unit">NOVAX</span></div><p class="muted">هذه النسخة لا تتصل ببلوكشين ولا تنفذ عمليات سحب مالية.</p><input class="input" id="withdrawAmount" type="number" min="1" placeholder="المبلغ المطلوب"><button class="action" onclick="withdraw()">تجربة طلب السحب</button><div id="withdrawMsg" class="muted"></div></div>
+ </section>
+ <div class="notice">NovaXCoinMining • إصدار تجريبي<br>الرصيد محفوظ محلياً على هذا الجهاز وقد يختفي عند مسح بيانات المتصفح.</div>
+</div>
+<nav class="nav"><button class="active" onclick="showPage('home',this)"><strong>⌂</strong>الرئيسية</button><button onclick="showPage('tasks',this)"><strong>🎯</strong>المهام</button><button onclick="showPage('friends',this)"><strong>♧</strong>الأصدقاء</button><button onclick="showPage('wallet',this)"><strong>▣</strong>المحفظة</button></nav>
+<script>
+const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#080d1b');tg.setBackgroundColor('#080d1b')}catch(e){}}
+const KEY='novax_demo_v1';let data;try{data=JSON.parse(localStorage.getItem(KEY))||{balance:0,earned:0,mineUntil:0,days:0,lastDaily:'',tasks:[]}}catch(e){data={balance:0,earned:0,mineUntil:0,days:0,lastDaily:'',tasks:[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function render(){document.getElementById('balance').textContent=data.balance;document.getElementById('walletBalance').textContent=data.balance;document.getElementById('earned').textContent=data.earned;document.getElementById('days').textContent=data.days;let active=data.mineUntil>Date.now();document.getElementById('mineBtn').disabled=active;document.getElementById('mineBtn').textContent=active?'التعدين جارٍ...':'ابدأ التعدين';document.getElementById('mineStatus').textContent=active?'قيد التشغيل':'جاهز';document.getElementById('dailyBtn').disabled=data.lastDaily===new Date().toDateString();document.getElementById('dailyBtn').textContent=document.getElementById('dailyBtn').disabled?'تم الاستلام':'استلام'}
+function startMining(){if(data.mineUntil>Date.now())return;data.mineUntil=Date.now()+24*60*60*1000;data.days++;save();tick()}
+function tick(){let left=Math.max(0,data.mineUntil-Date.now());if(left===0&&data.mineUntil){data.balance+=100;data.earned+=100;data.mineUntil=0;save()}let s=Math.floor(left/1000),h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),sec=String(s%60).padStart(2,'0');document.getElementById('timer').textContent=h+':'+m+':'+sec;render()}
+function daily(){let today=new Date().toDateString();if(data.lastDaily===today)return;data.lastDaily=today;data.balance+=25;data.earned+=25;save()}
+function claimTask(btn,n){let id=btn.parentElement.querySelector('b').textContent;if(data.tasks.includes(id))return;data.tasks.push(id);data.balance+=n;data.earned+=n;btn.textContent='تم';btn.disabled=true;save()}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+function copyRef(){let value=document.getElementById('refLink').value;navigator.clipboard?.writeText(value).then(()=>alert('تم النسخ')).catch(()=>alert(value))}
+function withdraw(){let n=Number(document.getElementById('withdrawAmount').value),msg=document.getElementById('withdrawMsg');if(!n||n<1){msg.textContent='أدخل مبلغاً صحيحاً.';return}if(n>data.balance){msg.textContent='رصيدك التجريبي غير كافٍ.';return}msg.textContent='تم تسجيل تجربة الطلب فقط؛ لا يوجد سحب حقيقي.'}
+render();tick();setInterval(tick,1000);
+</script>
+</body></html>
