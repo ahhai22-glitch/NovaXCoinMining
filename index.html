@@ -12,9 +12,29 @@
 .wrap{max-width:520px;margin:auto;padding:22px 16px 100px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.brand{font-weight:900;font-size:21px;letter-spacing:.3px}.brand span{color:var(--blue)}.tag{font-size:11px;color:var(--green);border:1px solid #286b60;padding:5px 9px;border-radius:20px}
 .balance{background:linear-gradient(135deg,#182d52,#251d4b);border:1px solid #344b78;border-radius:24px;padding:22px;text-align:center;box-shadow:0 15px 45px #0005}.coin{width:82px;height:82px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:38px;font-weight:900;color:#fff;background:linear-gradient(145deg,#60dcff,#5964ff 60%,#9b6cff);box-shadow:0 0 35px #5c8dff66;border:4px solid #ffffff30}.small{color:var(--muted);font-size:13px}.amount{font-size:36px;font-weight:900;margin:4px 0}.unit{color:var(--blue);font-size:13px;font-weight:800}
 .card{background:linear-gradient(145deg,var(--panel),#0e1729);border:1px solid #263653;border-radius:19px;padding:17px;margin-top:15px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.title{font-weight:800;font-size:16px}.muted{color:var(--muted);font-size:12px;line-height:1.7}.minebtn,.action{border:0;border-radius:13px;padding:13px 16px;color:#07111e;background:linear-gradient(100deg,var(--blue),#8b82ff);font-weight:900;font-size:14px;width:100%;margin-top:14px}.minebtn:disabled{opacity:.55}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.stat{background:var(--panel2);border-radius:13px;padding:12px}.stat b{display:block;font-size:18px;margin-top:3px}.nav{position:fixed;bottom:0;left:0;right:0;background:#0c1425f2;backdrop-filter:blur(15px);border-top:1px solid #263653;display:flex;justify-content:center;gap:4px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}.nav button{flex:1;max-width:125px;background:transparent;border:0;color:var(--muted);font-size:11px;padding:7px 3px}.nav button.active{color:var(--blue)}.nav strong{display:block;font-size:19px;margin-bottom:3px}.page{display:none}.page.active{display:block}.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #263653}.task:last-child{border:0}.task .desc{flex:1}.pill{font-size:11px;color:var(--green);background:#143b35;padding:5px 8px;border-radius:20px}.input{width:100%;padding:13px;border:1px solid #344563;background:#0a1222;color:white;border-radius:12px;margin-top:10px;direction:ltr;text-align:left}.notice{font-size:11px;color:#91a1bd;text-align:center;margin-top:18px;line-height:1.7}
+
+#subscriptionGate{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 0%,#1a3260 0,transparent 45%),#080d1b;display:flex;align-items:center;justify-content:center;padding:22px}
+.gate-box{width:100%;max-width:440px;background:#111a2e;border:1px solid #344b78;border-radius:22px;padding:24px;text-align:center;box-shadow:0 18px 55px #0008}
+.gate-title{font-size:23px;font-weight:900;margin:0 0 10px}.gate-desc{font-size:13px;color:#aab8d0;line-height:1.8;margin-bottom:18px}
+.gate-link{display:block;text-decoration:none;background:#172743;border:1px solid #344b78;color:#f4f7ff;border-radius:13px;padding:14px;margin:10px 0;font-weight:800}
+.gate-btn{width:100%;border:0;border-radius:13px;padding:14px;background:linear-gradient(100deg,#48c8ff,#8b82ff);color:#07111e;font-weight:900;font-size:15px;margin-top:10px}
+.gate-status{font-size:12px;line-height:1.7;color:#9aa9c4;margin-top:14px;min-height:22px}
+body.gate-locked .wrap,body.gate-locked .nav{visibility:hidden}
 </style>
 </head>
-<body>
+<body class="gate-locked">
+<div id="subscriptionGate">
+ <div class="gate-box">
+  <div style="font-size:42px;margin-bottom:8px">🔐</div>
+  <h1 class="gate-title">مرحباً بك في NovaX</h1>
+  <p class="gate-desc">للدخول إلى التطبيق وبدء التعدين، يجب الاشتراك في قناة المشروع والانضمام إلى مجموعته أولاً.</p>
+  <a class="gate-link" href="https://t.me/NovaXCoinMining" target="_blank" rel="noopener">📢 الاشتراك في قناة NovaX</a>
+  <a class="gate-link" href="https://t.me/NovaXCoinMiningChat" target="_blank" rel="noopener">👥 الانضمام إلى مجموعة NovaX</a>
+  <button class="gate-btn" id="verifySubscriptionBtn" onclick="verifySubscription()">تحقّق من اشتراكي</button>
+  <div class="gate-status" id="gateStatus">بعد إكمال الاشتراكين، اضغط زر التحقق.</div>
+ </div>
+</div>
+
 <div class="wrap">
  <header class="top"><div class="brand">NOVA<span>X</span> COIN</div><div class="tag">● DEMO VERSION</div></header>
  <section id="home" class="page active">
@@ -46,6 +66,30 @@
 <nav class="nav"><button class="active" onclick="showPage('home',this)"><strong>⌂</strong>الرئيسية</button><button onclick="showPage('tasks',this)"><strong>🎯</strong>المهام</button><button onclick="showPage('friends',this)"><strong>♧</strong>الأصدقاء</button><button onclick="showPage('wallet',this)"><strong>▣</strong>المحفظة</button></nav>
 <script>
 const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#080d1b');tg.setBackgroundColor('#080d1b')}catch(e){}}
+let subscriptionVerified=false;
+async function verifySubscription(){
+ const status=document.getElementById('gateStatus');
+ const button=document.getElementById('verifySubscriptionBtn');
+ if(!tg || !tg.initData){status.textContent='يجب فتح التطبيق من داخل Telegram Mini App حتى نتمكن من التحقق من حسابك.';return;}
+ button.disabled=true;button.textContent='جارٍ التحقق...';status.textContent='نتحقق من اشتراكك في القناة والمجموعة...';
+ try{
+  const response=await fetch('/api/check-subscription',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData})});
+  const result=await response.json();
+  if(response.ok && result.ok && result.subscribed){
+   subscriptionVerified=true;document.getElementById('subscriptionGate').remove();document.body.classList.remove('gate-locked');
+  }else if(response.ok && result.ok){
+   const missing=[];if(!result.channel)missing.push('القناة');if(!result.group)missing.push('المجموعة');
+   status.textContent='لم يكتمل الاشتراك في: '+missing.join(' و ')+'. اشترك ثم أعد التحقق.';
+  }else if(result.error==='invalid_telegram_data'){
+   status.textContent='تعذر التحقق من بيانات Telegram. أغلق التطبيق وافتحه مجدداً من البوت.';
+  }else if(result.error==='server_not_configured'){
+   status.textContent='الخادم لم يكتمل إعداده بعد. حاول لاحقاً.';
+  }else{
+   status.textContent=result.message||'تعذر التحقق الآن. حاول مرة أخرى.';
+  }
+ }catch(error){status.textContent='تعذر الاتصال بالخادم. تحقق من الإنترنت وحاول مجدداً.';}
+ finally{if(!subscriptionVerified){button.disabled=false;button.textContent='تحقّق من اشتراكي';}}
+}
 const KEY='novax_demo_v1';let data;try{data=JSON.parse(localStorage.getItem(KEY))||{balance:0,earned:0,mineUntil:0,days:0,lastDaily:'',tasks:[]}}catch(e){data={balance:0,earned:0,mineUntil:0,days:0,lastDaily:'',tasks:[]}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function render(){document.getElementById('balance').textContent=data.balance;document.getElementById('walletBalance').textContent=data.balance;document.getElementById('earned').textContent=data.earned;document.getElementById('days').textContent=data.days;let active=data.mineUntil>Date.now();document.getElementById('mineBtn').disabled=active;document.getElementById('mineBtn').textContent=active?'التعدين جارٍ...':'ابدأ التعدين';document.getElementById('mineStatus').textContent=active?'قيد التشغيل':'جاهز';document.getElementById('dailyBtn').disabled=data.lastDaily===new Date().toDateString();document.getElementById('dailyBtn').textContent=document.getElementById('dailyBtn').disabled?'تم الاستلام':'استلام'}
